@@ -2,6 +2,8 @@
 
 Portfolio personnel de **Neel Allohan**, étudiant en BTS SIO option SLAM et développeur web Fullstack & Mobile. Le site présente mon parcours, mes compétences, mes projets, ma veille technologique et propose un formulaire de contact sécurisé.
 
+quick preview : https://neelportfolio.infinityfreeapp.com/
+
 ## Aperçu
 
 Sections du site :
