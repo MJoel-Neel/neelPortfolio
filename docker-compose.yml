@@ -1,0 +1,47 @@
+# Démarrage local ou sur un petit serveur : docker compose up -d --build
+# Remplacez les mots de passe et APP_SECRET (ou passez par un fichier .env non versionné).
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: neel
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+      POSTGRES_DB: neel_portfolio
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U neel -d neel_portfolio"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgres://neel:${POSTGRES_PASSWORD:-change-me}@db:5432/neel_portfolio
+      SITE_URL: ${SITE_URL:-http://localhost:3000}
+      APP_SECRET: ${APP_SECRET:?Définissez APP_SECRET (openssl rand -base64 48)}
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+      STORAGE_DRIVER: local
+      UPLOAD_DIR: /app/storage
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      MAIL_TO: ${MAIL_TO:-}
+      NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${NEXT_PUBLIC_TURNSTILE_SITE_KEY:-}
+      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
+    volumes:
+      - uploads:/app/storage
+
+volumes:
+  pgdata:
+  uploads:
