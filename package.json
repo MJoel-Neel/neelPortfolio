@@ -35,6 +35,7 @@
     "@radix-ui/react-slot": "^1.5.6",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "dotenv": "^18.0.10",
     "drizzle-orm": "^0.45.4",
     "lucide-react": "^1.97.0",
     "next": "^16.5.3",

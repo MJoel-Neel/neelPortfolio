@@ -1,4 +1,6 @@
 // Applique les migrations SQL du dossier ./drizzle. Utilisable en production (JavaScript pur).
+// Charge .env s'il existe (node ne le fait pas seul) ; sans effet si les variables sont déjà définies (production).
+import "dotenv/config";
 import { drizzle } from "drizzle-orm/postgres-js";
 import { migrate } from "drizzle-orm/postgres-js/migrator";
 import postgres from "postgres";

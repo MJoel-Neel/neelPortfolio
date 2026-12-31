@@ -1,4 +1,5 @@
 // Importe dans PostgreSQL le contenu de l'ancien site. Idempotent : peut être relancé sans risque.
+import "./load-env"; // charge .env avant tout autre import
 import path from "node:path";
 import { closeDb } from "../src/lib/db";
 import { runSeed } from "../src/lib/seed";

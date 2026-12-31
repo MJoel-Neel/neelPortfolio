@@ -3,6 +3,7 @@
  * Utile si le SMTP est cassé et que l'administrateur ne peut plus se connecter :
  *   npm run admin:mfa -- off votre@email.fr
  */
+import "./load-env"; // charge .env avant tout autre import
 import { eq } from "drizzle-orm";
 import { closeDb, getDb } from "../src/lib/db";
 import { adminUsers } from "../src/lib/db/schema";

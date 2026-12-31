@@ -1,6 +1,7 @@
 // Crée ou met à jour le compte administrateur.
 // Usage : ADMIN_EMAIL=moi@exemple.fr ADMIN_PASSWORD='...' npm run admin:create
 // Sans variables, l'e-mail et le mot de passe sont demandés dans le terminal.
+import "./load-env"; // charge .env avant tout autre import
 import { createInterface } from "node:readline/promises";
 import { eq } from "drizzle-orm";
 import { closeDb, getDb } from "../src/lib/db";

@@ -1,5 +1,6 @@
 // Supprime les messages de contact au-delà de la durée de conservation (paramètres du site, 12 mois par défaut).
 // À planifier (cron, tâche planifiée de l'hébergeur) : npm run maintenance:purge
+import "./load-env"; // charge .env avant tout autre import
 import { closeDb } from "../src/lib/db";
 import { getSettings } from "../src/lib/content/queries";
 import { purgeOldMessages } from "../src/lib/maintenance";

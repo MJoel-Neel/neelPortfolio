@@ -10,6 +10,7 @@
  *   0 3 * * * cd /chemin/du/projet && npm run backup >> backups/backup.log 2>&1
  * Ce script ne remplace PAS une sauvegarde complète de la base (pg_dump) : voir docs/CONFIGURATION.md.
  */
+import "./load-env"; // charge .env avant tout autre import
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
