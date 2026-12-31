@@ -1,0 +1,341 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Mode sombre = classe « dark » sur <html> (convention shadcn/ui). */
+@custom-variant dark (&:is(.dark, .dark *));
+
+/* =====================================================================
+   THÈME — format shadcn/ui, compatible tweakcn (https://tweakcn.com)
+   ---------------------------------------------------------------------
+   Pour changer TOUTES les couleurs du site :
+   1. ouvrez tweakcn, choisissez/éditez un thème, cliquez « Code » ;
+   2. remplacez les deux blocs ci-dessous (:root = clair, .dark = sombre)
+      par ceux de tweakcn ; ne touchez à rien d'autre.
+   Les couleurs « lien » et « destructif » du bas de la section sont
+   calculées automatiquement à partir de --primary / --destructive pour
+   rester lisibles (contraste AA) quel que soit le thème collé.
+   Thème actuel : beige / rouge (identité d'origine du portfolio).
+   ===================================================================== */
+:root {
+  --background: #f4ede4;
+  --foreground: #111111;
+  --card: #fff3e0;
+  --card-foreground: #111111;
+  --popover: #ffffff;
+  --popover-foreground: #111111;
+  --primary: #d62828;
+  --primary-foreground: #ffffff;
+  --secondary: #ffffff;
+  --secondary-foreground: #111111;
+  --muted: #ffffff;
+  --muted-foreground: #5a5045;
+  --accent: #efe4d6;
+  --accent-foreground: #111111;
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+  --border: rgba(17, 17, 17, 0.16);
+  --input: #8c8378;
+  --ring: #d62828;
+  --chart-1: #d62828;
+  --chart-2: #1f7a8c;
+  --chart-3: #e9a23b;
+  --chart-4: #4f772d;
+  --chart-5: #6d597a;
+  --radius: 0.75rem;
+  --font-sans: "DM Sans Variable", "Segoe UI", system-ui, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-display: "Syne Variable", "Segoe UI", system-ui, sans-serif;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 6px 28px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 14px 40px rgba(0, 0, 0, 0.18);
+}
+
+.dark {
+  --background: #111111;
+  --foreground: #f4ede4;
+  --card: #1a1a1a;
+  --card-foreground: #f4ede4;
+  --popover: #222222;
+  --popover-foreground: #f4ede4;
+  --primary: #d62828;
+  --primary-foreground: #ffffff;
+  --secondary: #222222;
+  --secondary-foreground: #f4ede4;
+  --muted: #222222;
+  --muted-foreground: #aaa095;
+  --accent: #2a2a2a;
+  --accent-foreground: #f4ede4;
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+  --border: rgba(244, 237, 228, 0.18);
+  --input: #8a8176;
+  --ring: #f25555;
+  --chart-1: #f25555;
+  --chart-2: #4fb3c8;
+  --chart-3: #f0b95a;
+  --chart-4: #8fbf5a;
+  --chart-5: #a98fc4;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 6px 28px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 14px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* Couleurs DÉRIVÉES (ne pas remplacer lors d'un collage tweakcn) : garantissent des textes colorés lisibles. */
+:root {
+  /* Texte/liens colorés : la couleur primaire éclaircie (thème sombre) ou assombrie (thème clair) vers le texte. */
+  --link: color-mix(in oklab, var(--primary) 68%, var(--foreground));
+  --destructive-text: color-mix(in oklab, var(--destructive) 62%, var(--foreground));
+  --ok: #15803d;
+}
+.dark {
+  --ok: #4ade80;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-link: var(--link);
+  --color-destructive-text: var(--destructive-text);
+  --color-ok: var(--ok);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+  --font-mono: var(--font-mono);
+  --font-display: var(--font-display);
+  --shadow-xs: var(--shadow-xs);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-card: var(--shadow-md);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+}
+
+/* Mouvement réduit : plus de défilement lissé ni d'animation. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Focus clavier visible partout (les composants shadcn ajoutent en plus leur propre anneau). */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@layer components {
+  /* Mise en page des sections publiques */
+  .container-page {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2rem);
+  }
+  .section {
+    padding-block: clamp(3.5rem, 8vw, 6rem);
+  }
+  .section-tag {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--link);
+  }
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 800;
+    margin-top: 0.4rem;
+  }
+
+  /* Lien dans un texte */
+  .link {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  /* Messages sous les champs de formulaire */
+  .field-error {
+    color: var(--destructive-text);
+    font-size: 0.82rem;
+    margin-top: 0.3rem;
+  }
+  .field-hint {
+    color: var(--muted-foreground);
+    font-size: 0.8rem;
+    margin-top: 0.3rem;
+  }
+
+  /* Contenu Markdown (projets, blog) */
+  .prose-md {
+    max-width: 68ch;
+  }
+  .prose-md > * + * {
+    margin-top: 1rem;
+  }
+  .prose-md h2 {
+    font-size: 1.5rem;
+    margin-top: 2rem;
+  }
+  .prose-md h3 {
+    font-size: 1.2rem;
+    margin-top: 1.5rem;
+  }
+  .prose-md ul {
+    list-style: disc;
+    padding-left: 1.4rem;
+  }
+  .prose-md ol {
+    list-style: decimal;
+    padding-left: 1.4rem;
+  }
+  .prose-md li + li {
+    margin-top: 0.3rem;
+  }
+  .prose-md a {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .prose-md code {
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    border-radius: 0.3rem;
+    padding: 0.1rem 0.35rem;
+    font-size: 0.9em;
+  }
+  .prose-md pre {
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    border-radius: 0.7rem;
+    padding: 1rem;
+    overflow-x: auto;
+  }
+  .prose-md pre code {
+    border: 0;
+    padding: 0;
+    background: transparent;
+  }
+  .prose-md blockquote {
+    border-left: 3px solid var(--link);
+    padding-left: 1rem;
+    color: var(--muted-foreground);
+  }
+  .prose-md img {
+    border-radius: 0.7rem;
+    max-width: 100%;
+    height: auto;
+  }
+  .prose-md table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+  .prose-md th,
+  .prose-md td {
+    border: 1px solid var(--border);
+    padding: 0.4rem 0.6rem;
+    text-align: left;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Piège à robots : hors écran (et non display:none, que les robots détectent). */
+.hp-field {
+  position: absolute !important;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Animation d'entrée du hero uniquement : le contenu n'est jamais masqué sans JavaScript. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.6s ease-out both;
+}
