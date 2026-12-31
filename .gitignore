@@ -1,0 +1,73 @@
+# Dépendances
+node_modules/
+.pnp
+.pnp.*
+.yarn/*
+
+# Next.js : build et cache
+.next/
+out/
+build/
+dist/
+next-env.d.ts
+*.tsbuildinfo
+
+# Environnement (ne JAMAIS versionner de secrets)
+.env
+.env.*
+!.env.example
+
+# Fichiers téléversés en local par le dashboard
+/storage/
+/uploads/
+
+# Tests et couverture
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+logs/
+
+# Caches divers
+.cache/
+.eslintcache
+.turbo/
+.vercel/
+
+# Données locales PostgreSQL (Docker)
+/pgdata/
+postgres-data/
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+
+# Systèmes d'exploitation
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Ancien site PHP : dépendances Composer et configuration locale
+/legacy/vendor/
+/legacy/.env
+
+# Zip de livraison local
+/*.zip
+
+# Sauvegardes locales (npm run backup)
+/backups/
+
+# Session de test Playwright
+e2e/.auth/
