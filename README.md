@@ -59,11 +59,11 @@ docker compose exec app npm run admin:create
 
 ## Déploiement
 
-Tout hébergeur Node 22 + PostgreSQL convient (VPS, Railway, Render, Fly.io, Vercel + Neon…). Points d'attention : `SITE_URL` définitif, `APP_SECRET` unique, `TRUST_PROXY=1` derrière un proxy de confiance, stockage persistant (volume) ou S3/R2 (`STORAGE_DRIVER=s3`), HTTPS obligatoire (cookie de session `__Host-`). Détails : [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
+Tout hébergeur Node 22 + PostgreSQL convient (VPS, Railway, Render, Fly.io, Vercel + Neon + R2). Un hébergement PHP/MySQL comme InfinityFree ne convient pas. Pas à pas : [docs/DEPLOIEMENT.md](docs/DEPLOIEMENT.md). Points d'attention : `SITE_URL` définitif, `APP_SECRET` unique, `TRUST_PROXY=1` derrière un proxy de confiance, stockage persistant (volume) ou S3/R2 (`STORAGE_DRIVER=s3`), HTTPS obligatoire (cookie de session `__Host-`). Détails : [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
 
 ## Documentation
 
-- [Guide d'utilisation](docs/GUIDE_UTILISATION.md) · [Description du projet](docs/DESCRIPTION_PROJET.md) · [Architecture](docs/ARCHITECTURE.md) · [Configuration](docs/CONFIGURATION.md) · [Workflow IA des projets](docs/WORKFLOW_IA_PROJETS.md)
+- [Guide d'utilisation](docs/GUIDE_UTILISATION.md) · [Description du projet](docs/DESCRIPTION_PROJET.md) · [Architecture](docs/ARCHITECTURE.md) · [Configuration](docs/CONFIGURATION.md) · [Tests et mise en production](docs/DEPLOIEMENT.md) · [Workflow IA des projets](docs/WORKFLOW_IA_PROJETS.md)
 
 ## Ancien site
 
