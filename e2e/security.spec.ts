@@ -74,6 +74,32 @@ test.describe("flux et contenus", () => {
   });
 });
 
+test.describe("gros fichiers", () => {
+  test.use({ storageState: "e2e/.auth/admin.json" });
+  // Régression : la limite par défaut de Next.js (1 Mo) refusait toute image ou tout CV réaliste.
+  test("image de plusieurs Mo acceptée et PDF de 2 Mo accepté puis supprimé", async ({ page }) => {
+    const { randomBytes } = await import("node:crypto");
+    const sharp = (await import("sharp")).default;
+    const big = await sharp(randomBytes(1200 * 1200 * 3), { raw: { width: 1200, height: 1200, channels: 3 } }).png({ compressionLevel: 0 }).toBuffer();
+    expect(big.length).toBeGreaterThan(3_000_000);
+    await page.goto("/admin/projets/nouveau");
+    await page.getByLabel(/^Titre/).fill("Projet gros fichier e2e");
+    await page.locator('input[name="cover"]').setInputFiles({ name: "gros.png", mimeType: "image/png", buffer: big });
+    await page.getByRole("button", { name: "Créer le projet" }).click();
+    await expect(page.getByText("Projet créé.")).toBeVisible();
+    await page.getByRole("button", { name: "Supprimer" }).click();
+    await page.getByRole("alertdialog").getByRole("button", { name: "Confirmer" }).click();
+    await expect(page).toHaveURL(/\/admin\/projets$/);
+
+    await page.goto("/admin/cv");
+    const pdf = Buffer.concat([Buffer.from("%PDF-1.4\n"), Buffer.alloc(2_000_000, 0x25), Buffer.from("\n%%EOF\n")]);
+    await page.locator('input[type="file"]').setInputFiles({ name: "gros.pdf", mimeType: "application/pdf", buffer: pdf });
+    await page.getByRole("button", { name: "Téléverser" }).click();
+    await expect(page.getByText(/CV ajouté/)).toBeVisible();
+    await expect(page.getByText("gros.pdf").first()).toBeVisible();
+  });
+});
+
 test.describe("dashboard connecté", () => {
   // Session ouverte une fois pour toutes par e2e/global-setup.ts.
   test.use({ storageState: "e2e/.auth/admin.json" });

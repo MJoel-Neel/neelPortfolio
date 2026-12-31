@@ -24,6 +24,11 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  experimental: {
+    // Les téléversements (images 8 Mo, CV 10 Mo) passent par des Server Actions : la limite par défaut de Next.js
+    // (1 Mo) les refuserait. Sur Vercel, la plateforme impose en plus 4,5 Mo par requête (voir docs/DEPLOIEMENT.md).
+    serverActions: { bodySizeLimit: "11mb" },
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     localPatterns: [{ pathname: "/media/**" }, { pathname: "/seed/**" }],
