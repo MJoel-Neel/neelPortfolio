@@ -11,7 +11,11 @@ const globalForDb = globalThis as unknown as { __neelSql?: ReturnType<typeof pos
 export function getSql() {
   if (!globalForDb.__neelSql) {
     globalForDb.__neelSql = postgres(getEnv().DATABASE_URL, {
-      max: 10,
+      // Serveur classique : 10 connexions. Hébergement « serverless » (Vercel) : DB_POOL_MAX=1 ou 2, car chaque
+      // instance ouvre son propre pool et la base gratuite accepte peu de connexions.
+      max: Number(process.env.DB_POOL_MAX) || 10,
+      // Les pooleurs en mode « transaction » (Neon -pooler, Supabase port 6543) n'acceptent pas les requêtes préparées.
+      prepare: process.env.DB_PREPARE !== "0",
       idle_timeout: 20,
       connect_timeout: 10,
     });
