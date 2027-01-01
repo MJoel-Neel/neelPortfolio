@@ -12,8 +12,8 @@ export default async function VerificationPage() {
   if (await getSession()) redirect("/admin");
   if (!(await getMfaCookie())) redirect("/admin/login");
   return (
-    <main id="contenu" className="mx-auto max-w-sm px-4 py-20">
-      <h1 className="text-2xl font-bold mb-2">Vérification en deux étapes</h1>
+    <main id="contenu" className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4 py-16">
+      <h1 className="mb-2 text-3xl">Vérification en deux étapes</h1>
       <p className="mb-6 text-sm">Saisissez le code à 6 chiffres envoyé à votre adresse e-mail (valable 10 minutes).</p>
       <div className={cardVariants("p-6")}>
         <AdminForm

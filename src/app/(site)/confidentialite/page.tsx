@@ -13,7 +13,7 @@ export default async function PrivacyPage() {
   const contact = s?.legalContactEmail || s?.email;
   return (
     <div className="container-page section">
-      <h1 className="text-4xl font-extrabold">Politique de confidentialité</h1>
+      <h1 className="text-4xl">Politique de confidentialité</h1>
       <div className="prose-md mt-8">
         <h2>Responsable du traitement</h2>
         <p>{s?.legalPublisher || name}{contact ? <> — <a href={`mailto:${contact}`}>{contact}</a></> : null}</p>

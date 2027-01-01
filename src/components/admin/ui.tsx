@@ -9,10 +9,13 @@ import { buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { cardVariants } from "@/components/ui/card";
 
-export function PageHeader({ title, action }: { title: string; action?: { href: string; label: string }[] }) {
+export function PageHeader({ title, subtitle, action }: { title: string; subtitle?: string; action?: { href: string; label: string }[] }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-      <h1 className="text-2xl font-bold">{title}</h1>
+    <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h1 className="text-3xl">{title}</h1>
+        {subtitle && <p className="mt-1 text-muted-foreground">{subtitle}</p>}
+      </div>
       <div className="flex gap-2">
         {action?.map((a) => (
           <Link key={a.href} href={a.href} className={buttonVariants({ size: "sm" })}>
@@ -46,7 +49,7 @@ export function DeleteForm({ kind, id, csrf, label = "Supprimer", message }: { k
 
 export function Notice({ children }: { children: React.ReactNode }) {
   return (
-    <p role="status" className={cardVariants("p-3 text-sm mb-4")}>
+    <p role="status" className={cardVariants("mb-5 bg-primary/10 p-4 text-sm")}>
       {children}
     </p>
   );

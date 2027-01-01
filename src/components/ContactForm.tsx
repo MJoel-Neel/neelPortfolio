@@ -8,7 +8,6 @@
 import Script from "next/script";
 import { useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { cardVariants } from "@/components/ui/card";
 import { Input, Textarea } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
@@ -80,7 +79,7 @@ export default function ContactForm({ formToken, turnstileSiteKey }: { formToken
     ) : null;
 
   return (
-    <form ref={formRef} action="/api/contact" method="POST" onSubmit={onSubmit} noValidate className={cardVariants("flex flex-col gap-5 p-6 sm:p-8")}>
+    <form ref={formRef} action="/api/contact" method="POST" onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
       {turnstileSiteKey && <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="lazyOnload" />}
       <input type="hidden" name="ts" value={formToken} />
       {/* Piège à robots : champ invisible, jamais rempli par un humain. */}

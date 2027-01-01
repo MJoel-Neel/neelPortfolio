@@ -25,7 +25,7 @@ export default async function CvAdmin() {
         Le CV actif est servi à l&apos;adresse stable <code>/cv</code> (téléchargement : <code>/cv?download=1</code>). Remplacer le CV ne change jamais cette adresse.
       </p>
       <section className="mb-8" aria-labelledby="up">
-        <h2 id="up" className="text-lg font-bold mb-3">
+        <h2 id="up" className="text-lg mb-3">
           Ajouter une version
         </h2>
         <AdminForm
@@ -38,7 +38,7 @@ export default async function CvAdmin() {
           ]}
         />
       </section>
-      <h2 className="text-lg font-bold mb-3">Versions</h2>
+      <h2 className="text-lg mb-3">Versions</h2>
       <ul className="space-y-2">
         {rows.map((c) => (
           <li key={c.id} className={cardVariants("p-3 flex flex-wrap items-center justify-between gap-2")}>

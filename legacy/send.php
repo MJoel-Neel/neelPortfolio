@@ -1,6 +1,6 @@
 <?php
 /**
- * PORTFOLIO — MJ A.
+ * PORTFOLIO — MARIE-JOEL ALLOHAN
  * Gestionnaire de formulaire de contact sécurisé
  * 
  * Prérequis : PHPMailer via Composer

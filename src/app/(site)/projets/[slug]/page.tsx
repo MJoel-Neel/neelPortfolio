@@ -83,7 +83,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 
       <header className="max-w-3xl">
         {project.category && <p className="section-tag">{project.category}</p>}
-        <h1 className="mt-2 text-4xl font-extrabold sm:text-5xl">{project.title}</h1>
+        <h1 className="mt-2 text-4xl sm:text-5xl">{project.title}</h1>
         {project.summary && <p className="mt-4 text-lg text-muted-foreground">{project.summary}</p>}
         <div className="mt-6 flex flex-wrap gap-3">
           {project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className={buttonVariants()}>Voir la démo<span className="sr-only"> (nouvel onglet)</span></a>}
@@ -92,23 +92,23 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
       </header>
 
       {cover && (
-        <div className="mt-10 overflow-hidden rounded-2xl border border-border">
+        <div className="mt-10 overflow-hidden rounded-3xl shadow-lg ring-1 ring-border/60">
           <Img src={cover.url} alt={cover.alt || `Capture du projet ${project.title}`} width={cover.width} height={cover.height} priority sizes="(min-width: 1152px) 1100px, 100vw" className="h-auto w-full" />
         </div>
       )}
 
-      <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_18rem]">
+      <div className="mt-14 grid gap-14 lg:grid-cols-[1fr_20rem]">
         <div>{project.description ? <Markdown source={project.description} /> : <p className="text-muted-foreground">Description à venir.</p>}</div>
         <aside aria-label="Informations sur le projet" className="space-y-6 text-sm">
           {(project.role || project.period) && (
             <dl className={cardVariants("space-y-3 p-5")}>
-              {project.role && (<div><dt className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Rôle</dt><dd>{project.role}</dd></div>)}
-              {project.period && (<div><dt className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Période</dt><dd>{project.period}</dd></div>)}
+              {project.role && (<div><dt className="text-sm text-muted-foreground">Rôle</dt><dd>{project.role}</dd></div>)}
+              {project.period && (<div><dt className="text-sm text-muted-foreground">Période</dt><dd>{project.period}</dd></div>)}
             </dl>
           )}
           {project.technologies.length > 0 && (
             <div>
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Technologies</h2>
+              <h2 className="text-sm text-muted-foreground">Technologies</h2>
               <ul className="mt-2 flex flex-wrap gap-2">
                 {project.technologies.map((t) => (<li key={t}><Link className={badgeVariants({ className: "hover:border-link" })} href={`/projets?tech=${encodeURIComponent(t)}`}>{t}</Link></li>))}
               </ul>
@@ -116,7 +116,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           )}
           {skills.length > 0 && (
             <div>
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Compétences mobilisées</h2>
+              <h2 className="text-sm text-muted-foreground">Compétences mobilisées</h2>
               <ul className="mt-2 flex flex-wrap gap-2">{skills.map((s) => (<li key={s.id} className={badgeVariants()}>{s.name}</li>))}</ul>
             </div>
           )}
@@ -125,9 +125,9 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 
       {gallery.length > 0 && (
         <section aria-labelledby="galerie" className="mt-14">
-          <h2 id="galerie" className="text-2xl font-bold">Galerie</h2>
+          <h2 id="galerie" className="text-2xl">Galerie</h2>
           <ul className="mt-5 grid gap-5 sm:grid-cols-2">
-            {gallery.map((m) => (<li key={m.id} className="overflow-hidden rounded-xl border border-border"><Img src={m.url} alt={m.alt || `Capture du projet ${project.title}`} width={m.width} height={m.height} sizes="(min-width: 640px) 50vw, 100vw" className="h-auto w-full" /></li>))}
+            {gallery.map((m) => (<li key={m.id} className="overflow-hidden rounded-2xl ring-1 ring-border/60"><Img src={m.url} alt={m.alt || `Capture du projet ${project.title}`} width={m.width} height={m.height} sizes="(min-width: 640px) 50vw, 100vw" className="h-auto w-full" /></li>))}
           </ul>
         </section>
       )}

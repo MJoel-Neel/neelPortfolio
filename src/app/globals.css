@@ -14,71 +14,71 @@
    Les couleurs « lien » et « destructif » du bas de la section sont
    calculées automatiquement à partir de --primary / --destructive pour
    rester lisibles (contraste AA) quel que soit le thème collé.
-   Thème actuel : beige / rouge (identité d'origine du portfolio).
+   Thème actuel : clair neutre sobre + sombre bleu-vert chaud, accent vert.
    ===================================================================== */
 :root {
-  --background: #f4ede4;
-  --foreground: #111111;
-  --card: #fff3e0;
-  --card-foreground: #111111;
+  --background: #f5f7f7;
+  --foreground: #10201f;
+  --card: #ffffff;
+  --card-foreground: #10201f;
   --popover: #ffffff;
-  --popover-foreground: #111111;
-  --primary: #d62828;
+  --popover-foreground: #10201f;
+  --primary: #0f6b57;
   --primary-foreground: #ffffff;
-  --secondary: #ffffff;
-  --secondary-foreground: #111111;
-  --muted: #ffffff;
-  --muted-foreground: #5a5045;
-  --accent: #efe4d6;
-  --accent-foreground: #111111;
+  --secondary: #eaf0ef;
+  --secondary-foreground: #10201f;
+  --muted: #eef2f1;
+  --muted-foreground: #4b5f5c;
+  --accent: #dfeae7;
+  --accent-foreground: #10201f;
   --destructive: #b42318;
   --destructive-foreground: #ffffff;
-  --border: rgba(17, 17, 17, 0.16);
-  --input: #8c8378;
-  --ring: #d62828;
-  --chart-1: #d62828;
-  --chart-2: #1f7a8c;
-  --chart-3: #e9a23b;
+  --border: #d3dedc;
+  --input: #7e918e;
+  --ring: #0f6b57;
+  --chart-1: #0f6b57;
+  --chart-2: #2b6cb0;
+  --chart-3: #b7791f;
   --chart-4: #4f772d;
-  --chart-5: #6d597a;
-  --radius: 0.75rem;
+  --chart-5: #6b5b95;
+  --radius: 0.625rem;
   --font-sans: "DM Sans Variable", "Segoe UI", system-ui, sans-serif;
   --font-serif: Georgia, "Times New Roman", serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --font-display: "Syne Variable", "Segoe UI", system-ui, sans-serif;
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.08);
-  --shadow-md: 0 6px 28px rgba(0, 0, 0, 0.12);
-  --shadow-lg: 0 14px 40px rgba(0, 0, 0, 0.18);
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --shadow-xs: 0 1px 2px rgba(16, 32, 31, 0.06);
+  --shadow-md: 0 4px 16px rgba(16, 32, 31, 0.08);
+  --shadow-lg: 0 12px 32px rgba(16, 32, 31, 0.12);
 }
 
 .dark {
-  --background: #111111;
-  --foreground: #f4ede4;
-  --card: #1a1a1a;
-  --card-foreground: #f4ede4;
-  --popover: #222222;
-  --popover-foreground: #f4ede4;
-  --primary: #d62828;
-  --primary-foreground: #ffffff;
-  --secondary: #222222;
-  --secondary-foreground: #f4ede4;
-  --muted: #222222;
-  --muted-foreground: #aaa095;
-  --accent: #2a2a2a;
-  --accent-foreground: #f4ede4;
-  --destructive: #b42318;
+  --background: #0b1a1d;
+  --foreground: #e8efe9;
+  --card: #11262a;
+  --card-foreground: #e8efe9;
+  --popover: #153035;
+  --popover-foreground: #e8efe9;
+  --primary: #5cc79a;
+  --primary-foreground: #06231a;
+  --secondary: #17323a;
+  --secondary-foreground: #e8efe9;
+  --muted: #14292e;
+  --muted-foreground: #a3b8b3;
+  --accent: #1c3a40;
+  --accent-foreground: #e8efe9;
+  --destructive: #c0392b;
   --destructive-foreground: #ffffff;
-  --border: rgba(244, 237, 228, 0.18);
-  --input: #8a8176;
-  --ring: #f25555;
-  --chart-1: #f25555;
-  --chart-2: #4fb3c8;
-  --chart-3: #f0b95a;
-  --chart-4: #8fbf5a;
-  --chart-5: #a98fc4;
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 6px 28px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 14px 40px rgba(0, 0, 0, 0.6);
+  --border: #25444a;
+  --input: #5f7d80;
+  --ring: #7fd9b1;
+  --chart-1: #5cc79a;
+  --chart-2: #6aa9e0;
+  --chart-3: #e2b15c;
+  --chart-4: #a3c96b;
+  --chart-5: #b49ad6;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.5);
 }
 
 /* Couleurs DÉRIVÉES (ne pas remplacer lors d'un collage tweakcn) : garantissent des textes colorés lisibles. */
@@ -158,8 +158,9 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    line-height: 1.15;
-    letter-spacing: -0.01em;
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 }
@@ -189,24 +190,29 @@
   /* Mise en page des sections publiques */
   .container-page {
     width: 100%;
-    max-width: 72rem;
+    max-width: 80rem;
     margin-inline: auto;
-    padding-inline: clamp(1rem, 4vw, 2rem);
+    padding-inline: clamp(1.25rem, 5vw, 3rem);
   }
   .section {
-    padding-block: clamp(3.5rem, 8vw, 6rem);
+    padding-block: clamp(4.5rem, 10vw, 8rem);
+  }
+  /* Bande de fond alternée : sépare les sections sans trait ni carte. */
+  .section-alt {
+    background: color-mix(in oklab, var(--muted) 70%, var(--background));
   }
   .section-tag {
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
     color: var(--link);
   }
   .section-title {
-    font-size: clamp(1.8rem, 4vw, 2.6rem);
-    font-weight: 800;
-    margin-top: 0.4rem;
+    font-size: clamp(2rem, 4.2vw, 3rem);
+    margin-top: 0.5rem;
+  }
+  /* Liste à filets fins : remplace les empilements de cartes. */
+  .rule-list > li + li {
+    border-top: 1px solid var(--border);
   }
 
   /* Lien dans un texte */
@@ -233,7 +239,7 @@
 
   /* Contenu Markdown (projets, blog) */
   .prose-md {
-    max-width: 68ch;
+    max-width: 72ch;
   }
   .prose-md > * + * {
     margin-top: 1rem;

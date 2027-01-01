@@ -4,7 +4,7 @@
  */
 import { headers } from "next/headers";
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/syne";
+import "@fontsource-variable/fraunces";
 import "@fontsource-variable/dm-sans";
 import "./globals.css";
 import { getSite } from "@/lib/site";
@@ -45,8 +45,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#111111" },
-    { media: "(prefers-color-scheme: light)", color: "#f4ede4" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1a1d" },
+    { media: "(prefers-color-scheme: light)", color: "#f5f7f7" },
   ],
   width: "device-width",
   initialScale: 1,

@@ -8,9 +8,9 @@ import path from "node:path";
 
 const pub = path.resolve("public");
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Neel">
-  <rect width="512" height="512" rx="112" fill="#111111"/>
-  <path fill="#F4EDE4" d="M146 376V136h52l116 160V136h52v240h-52L198 216v160z"/>
-  <circle cx="404" cy="368" r="26" fill="#D62828"/>
+  <rect width="512" height="512" rx="112" fill="#0b1a1d"/>
+  <path fill="#E8EFE9" d="M146 376V136h52l116 160V136h52v240h-52L198 216v160z"/>
+  <circle cx="404" cy="368" r="26" fill="#5CC79A"/>
 </svg>
 `;
 await writeFile(path.join(pub, "favicon.svg"), svg);
@@ -44,8 +44,8 @@ await writeFile(
       start_url: "/",
       display: "browser",
       lang: "fr",
-      background_color: "#111111",
-      theme_color: "#111111",
+      background_color: "#0b1a1d",
+      theme_color: "#0b1a1d",
       icons: [
         { src: "/android-chrome-192x192.png", sizes: "192x192", type: "image/png" },
         { src: "/android-chrome-512x512.png", sizes: "512x512", type: "image/png" },

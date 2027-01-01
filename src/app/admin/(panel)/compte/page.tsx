@@ -25,7 +25,7 @@ export default async function AccountPage() {
       </p>
 
       <section aria-labelledby="mfa" className="mb-10 max-w-xl">
-        <h2 id="mfa" className="text-lg font-bold mb-2">
+        <h2 id="mfa" className="text-lg mb-2">
           Double authentification par e-mail
         </h2>
         <p className="text-sm mb-4">
@@ -42,7 +42,7 @@ export default async function AccountPage() {
       </section>
 
       <section aria-labelledby="pwd" className="max-w-xl">
-        <h2 id="pwd" className="text-lg font-bold mb-2">
+        <h2 id="pwd" className="text-lg mb-2">
           Changer le mot de passe
         </h2>
         <p className="text-sm mb-4">Toutes vos sessions seront fermées : vous devrez vous reconnecter.</p>

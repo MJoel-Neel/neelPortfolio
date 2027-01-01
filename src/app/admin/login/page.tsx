@@ -14,11 +14,11 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   if (await getSession()) redirect("/admin");
   const sp = await searchParams;
   return (
-    <main id="contenu" className="mx-auto max-w-sm px-4 py-20">
-      <h1 className="text-2xl font-bold mb-6">Connexion à l&apos;administration</h1>
+    <main id="contenu" className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4 py-16">
+      <h1 className="mb-6 text-3xl">Connexion à l&apos;administration</h1>
       {sp.reinitialise && <Notice>Mot de passe réinitialisé. Vous pouvez vous connecter.</Notice>}
       {sp.modifie && <Notice>Mot de passe modifié : reconnectez-vous.</Notice>}
-      <div className={cardVariants("p-6")}>
+      <div className={cardVariants("p-8 shadow-md")}>
         <LoginForm />
       </div>
       <p className="mt-4 text-sm">

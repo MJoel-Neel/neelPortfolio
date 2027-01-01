@@ -6,41 +6,31 @@ import Link from "next/link";
 import { requireAdmin } from "@/lib/auth/session";
 import { logoutAction } from "../actions";
 import { buttonVariants } from "@/components/ui/button";
+import AdminNav from "@/components/admin/AdminNav";
 
 const NAV = [
-  ["/admin", "Tableau de bord"],
-  ["/admin/projets", "Projets"],
-  ["/admin/competences", "Compétences"],
-  ["/admin/parcours", "Parcours"],
-  ["/admin/veille", "Veille"],
-  ["/admin/blog", "Blog"],
-  ["/admin/cv", "CV"],
-  ["/admin/messages", "Messages"],
-  ["/admin/parametres", "Paramètres"],
-  ["/admin/compte", "Mon compte"],
+  { href: "/admin", label: "Tableau de bord" },
+  { href: "/admin/projets", label: "Projets" },
+  { href: "/admin/competences", label: "Compétences" },
+  { href: "/admin/parcours", label: "Parcours" },
+  { href: "/admin/veille", label: "Veille" },
+  { href: "/admin/blog", label: "Blog" },
+  { href: "/admin/cv", label: "CV" },
+  { href: "/admin/messages", label: "Messages" },
+  { href: "/admin/parametres", label: "Paramètres" },
+  { href: "/admin/compte", label: "Mon compte" },
 ] as const;
 
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {
   const session = await requireAdmin();
   return (
-    <div className="mx-auto max-w-6xl px-4 py-6 lg:grid lg:grid-cols-[14rem_1fr] lg:gap-8">
-      <aside className="mb-6 lg:mb-0">
-        <p className="font-bold mb-1">Administration</p>
-        <p className="text-sm break-all mb-4" style={{ color: "var(--muted-foreground)" }}>
-          {session.email}
-        </p>
-        <nav aria-label="Administration">
-          <ul className="flex flex-wrap lg:flex-col gap-1">
-            {NAV.map(([href, label]) => (
-              <li key={href}>
-                <Link href={href} className={buttonVariants({ variant: "outline", size: "sm", className: "w-full justify-start" })}>
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="flex lg:flex-col gap-2 mt-4">
+    <div className="min-h-screen lg:grid lg:grid-cols-[16rem_1fr]">
+      {/* Barre latérale : fixe sur grand écran, empilée au-dessus du contenu sur mobile. */}
+      <aside className="border-b border-border bg-card px-4 py-5 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto lg:border-b-0 lg:border-r">
+        <p className="font-display text-2xl">Administration</p>
+        <p className="mb-5 break-all text-xs text-muted-foreground">{session.email}</p>
+        <AdminNav items={NAV} />
+        <div className="mt-6 flex flex-col items-start gap-3 border-t border-border pt-4">
           <Link href="/" className="link text-sm" target="_blank" rel="noopener noreferrer">
             Voir le site<span className="sr-only"> (nouvel onglet)</span>
           </Link>
@@ -52,8 +42,8 @@ export default async function PanelLayout({ children }: { children: React.ReactN
           </form>
         </div>
       </aside>
-      <main id="contenu" tabIndex={-1} className="min-w-0">
-        {children}
+      <main id="contenu" tabIndex={-1} className="min-w-0 px-4 py-10 sm:px-8 lg:px-14">
+        <div className="mx-auto max-w-6xl">{children}</div>
       </main>
     </div>
   );

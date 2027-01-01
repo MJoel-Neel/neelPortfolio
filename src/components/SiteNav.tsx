@@ -116,7 +116,7 @@ export default function SiteNav({ items, brand, children }: { items: NavItem[]; 
                   href={item.href}
                   onClick={() => setOpen(false)}
                   aria-current={isCurrent(item, pathname, section) ? "location" : undefined}
-                  className="block rounded-lg px-3 py-3 font-display text-lg font-bold hover:bg-accent aria-[current]:text-link"
+                  className="block rounded-lg px-3 py-3 font-display text-lg hover:bg-accent aria-[current]:text-link"
                 >
                   {item.label}
                 </Link>

@@ -9,15 +9,15 @@ import { cn } from "@/lib/utils";
  * Couleurs : uniquement des jetons du thème (primary, secondary, destructive…) → modifiables via tweakcn.
  */
 export const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-semibold transition-all disabled:pointer-events-none disabled:opacity-60 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60 aria-invalid:ring-destructive/40",
+  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-60 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60 aria-invalid:ring-destructive/40",
   {
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground shadow-xs hover:bg-primary/90 hover:-translate-y-px",
         destructive: "bg-destructive text-white hover:bg-destructive/90",
         /** Bouton à contour rouge : actions destructives secondaires (supprimer). */
-        "outline-destructive": "border-2 border-destructive/70 bg-transparent text-destructive-text hover:bg-destructive/10",
-        outline: "border-2 border-border bg-transparent text-foreground hover:border-link hover:text-link",
+        "outline-destructive": "border border-destructive/70 bg-transparent text-destructive-text hover:bg-destructive/10",
+        outline: "border border-input bg-transparent text-foreground hover:bg-accent",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-link underline-offset-4 hover:underline",

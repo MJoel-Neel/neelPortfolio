@@ -19,7 +19,7 @@ export default function SiteHeader({ brand, hasBlog }: { brand: string; hasBlog:
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur">
       <div className="container-page flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="font-display text-2xl font-extrabold tracking-tight" aria-label={`${brand} — accueil`}>
+        <Link href="/" className="font-display text-2xl tracking-tight" aria-label={`${brand} — accueil`}>
           {brand}
           <span className="text-link" aria-hidden="true">
             .

@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 /** Carte shadcn/ui : fond « card », bordure « border ». */
 function Card({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="card" className={cn("rounded-2xl border bg-card text-card-foreground", className)} {...props} />;
+  return <div data-slot="card" className={cn("rounded-2xl border border-border/60 bg-card text-card-foreground shadow-xs", className)} {...props} />;
 }
 function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="card-header" className={cn("flex flex-col gap-1.5 p-6", className)} {...props} />;
@@ -24,4 +24,4 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
 export { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter };
 
 /** Mêmes classes que <Card>, pour les éléments qui ne sont pas des <div> (li, article, form, a…). */
-export const cardVariants = (className?: string) => cn("rounded-2xl border bg-card text-card-foreground", className);
+export const cardVariants = (className?: string) => cn("rounded-2xl border border-border/60 bg-card text-card-foreground shadow-xs", className);

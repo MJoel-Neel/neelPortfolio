@@ -39,7 +39,7 @@ export default async function ProjectsAdmin({ searchParams }: { searchParams: Pr
           content: (
             <>
               <div className="min-w-0">
-                <Link href={`/admin/projets/${p.id}`} className="link font-semibold">
+                <Link href={`/admin/projets/${p.id}`} className="font-medium hover:text-link hover:underline underline-offset-4">
                   {p.title}
                 </Link>
                 <p className="text-sm" style={{ color: "var(--muted-foreground)" }}>

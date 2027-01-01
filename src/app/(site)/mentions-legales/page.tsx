@@ -12,7 +12,7 @@ export default async function LegalPage() {
   const { settings: s, name } = await getSite();
   return (
     <div className="container-page section">
-      <h1 className="text-4xl font-extrabold">Mentions légales</h1>
+      <h1 className="text-4xl">Mentions légales</h1>
       <div className="prose-md mt-8">
         <h2>Éditeur du site</h2>
         <p>

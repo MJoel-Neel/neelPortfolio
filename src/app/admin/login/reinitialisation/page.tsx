@@ -11,8 +11,8 @@ export default async function ResetPage({ searchParams }: { searchParams: Promis
   const { token = "" } = await searchParams;
   const valid = await isResetTokenValid(token);
   return (
-    <main id="contenu" className="mx-auto max-w-sm px-4 py-20">
-      <h1 className="text-2xl font-bold mb-6">Nouveau mot de passe</h1>
+    <main id="contenu" className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4 py-16">
+      <h1 className="mb-6 text-3xl">Nouveau mot de passe</h1>
       {valid ? (
         <div className={cardVariants("p-6")}>
           <AdminForm

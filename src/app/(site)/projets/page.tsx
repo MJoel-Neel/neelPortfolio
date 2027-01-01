@@ -54,7 +54,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
       <nav aria-label="Fil d'Ariane" className="mb-6 text-sm text-muted-foreground">
         <Link className="hover:text-link" href="/">Accueil</Link> <span aria-hidden="true">/</span> <span aria-current="page">Projets</span>
       </nav>
-      <h1 className="text-4xl font-extrabold sm:text-5xl">Projets</h1>
+      <h1 className="text-4xl sm:text-5xl">Projets</h1>
       <p className="mt-3 max-w-2xl text-muted-foreground">{total} projet{total > 1 ? "s" : ""}{hasFilter ? " correspondant à votre recherche" : " publiés"}.</p>
 
       <form method="GET" action="/projets" role="search" className="mt-8 flex flex-wrap items-end gap-3">
@@ -70,7 +70,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
 
       {facets.categories.length > 0 && (
         <div className="mt-6">
-          <h2 className="mb-1.5 block text-[0.8rem] font-semibold uppercase tracking-wide">Catégorie</h2>
+          <h2 className="mb-1.5 block text-sm font-medium">Catégorie</h2>
           <ul className="flex flex-wrap gap-2">
             <li><Link className={chip(!categorie)} href={qs({ categorie: undefined })} aria-current={!categorie ? "true" : undefined}>Toutes</Link></li>
             {facets.categories.map((c) => (
@@ -81,7 +81,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
       )}
       {facets.technologies.length > 0 && (
         <div className="mt-6">
-          <h2 className="mb-1.5 block text-[0.8rem] font-semibold uppercase tracking-wide">Technologie</h2>
+          <h2 className="mb-1.5 block text-sm font-medium">Technologie</h2>
           <ul className="flex flex-wrap gap-2">
             <li><Link className={chip(!tech)} href={qs({ tech: undefined })} aria-current={!tech ? "true" : undefined}>Toutes</Link></li>
             {facets.technologies.map((t) => (
@@ -92,9 +92,9 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
       )}
 
       {items.length === 0 ? (
-        <p className="mt-12 rounded-xl border border-border p-8 text-center text-muted-foreground">Aucun projet ne correspond à ces critères.</p>
+        <p className="mt-12 rounded-2xl bg-card p-8 shadow-xs text-center text-muted-foreground">Aucun projet ne correspond à ces critères.</p>
       ) : (
-        <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-14 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((p) => (<li key={p.id}><ProjectCard project={p} /></li>))}
         </ul>
       )}

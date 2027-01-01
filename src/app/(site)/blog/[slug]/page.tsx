@@ -54,7 +54,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
         <Link className="hover:text-link" href="/">Accueil</Link> <span aria-hidden="true">/</span> <Link className="hover:text-link" href="/blog">Blog</Link> <span aria-hidden="true">/</span> <span aria-current="page">{post.title}</span>
       </nav>
       <header className="max-w-3xl">
-        <h1 className="text-4xl font-extrabold sm:text-5xl">{post.title}</h1>
+        <h1 className="text-4xl sm:text-5xl">{post.title}</h1>
         <p className="mt-3 text-sm text-muted-foreground">
           {post.publishedAt && <time dateTime={post.publishedAt.toISOString()}>{formatDateFr(post.publishedAt)}</time>}
           {post.tags.length > 0 && <> · {post.tags.map((t, i) => (<span key={t}>{i > 0 && ", "}<Link className="link" href={`/blog?tag=${encodeURIComponent(t)}`}>{t}</Link></span>))}</>}

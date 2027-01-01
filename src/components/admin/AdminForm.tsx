@@ -90,7 +90,7 @@ export default function AdminForm({
         if (f.type === "heading") {
           return (
             <div key={`h${i}`} className="pt-4 border-t" style={{ borderColor: "var(--border)" }}>
-              <h2 className="text-lg font-bold">{f.label}</h2>
+              <h2 className="text-lg">{f.label}</h2>
               {f.hint && <p className="field-hint">{f.hint}</p>}
             </div>
           );

@@ -10,8 +10,8 @@ export const metadata = { title: "Mot de passe oublié" };
 
 export default function ForgotPage() {
   return (
-    <main id="contenu" className="mx-auto max-w-sm px-4 py-20">
-      <h1 className="text-2xl font-bold mb-2">Mot de passe oublié</h1>
+    <main id="contenu" className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4 py-16">
+      <h1 className="mb-2 text-3xl">Mot de passe oublié</h1>
       <p className="mb-6 text-sm">Indiquez l&apos;e-mail du compte administrateur : un lien de réinitialisation à usage unique vous sera envoyé.</p>
       <div className={cardVariants("p-6")}>
         <AdminForm action={forgotPasswordAction} submitLabel="Envoyer le lien" fields={[{ type: "email", name: "email", label: "E-mail", required: true, autoComplete: "username" }]} />

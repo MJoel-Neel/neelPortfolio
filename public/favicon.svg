@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Neel">
-  <rect width="512" height="512" rx="112" fill="#111111"/>
-  <path fill="#F4EDE4" d="M146 376V136h52l116 160V136h52v240h-52L198 216v160z"/>
-  <circle cx="404" cy="368" r="26" fill="#D62828"/>
+  <rect width="512" height="512" rx="112" fill="#0b1a1d"/>
+  <path fill="#E8EFE9" d="M146 376V136h52l116 160V136h52v240h-52L198 216v160z"/>
+  <circle cx="404" cy="368" r="26" fill="#5CC79A"/>
 </svg>
